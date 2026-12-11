@@ -139,6 +139,7 @@ class BaseElement extends DataObject implements CMSPreviewable
     private static $plural_name = 'blocks';
 
     private static $summary_fields = [
+        'Title' => 'Title',
         'EditorPreview' => 'Summary'
     ];
 

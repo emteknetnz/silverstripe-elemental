@@ -1,0 +1,33 @@
+---
+Name: elemental-rest-admin
+---
+SilverStripe\Admin\Api\ResourceRegistry:
+  served_classes:
+    - class: DNADesign\Elemental\Models\ElementalArea
+      module: elemental
+      name: elemental-areas
+    - class: DNADesign\Elemental\Models\BaseElement
+      module: elemental
+      name: elements
+      sort: Sort
+SilverStripe\Admin\Api\ActionRegistry:
+  actions:
+    - name: publish
+      classes: [DNADesign\Elemental\Models\BaseElement]
+      can: canPublish
+      handler: DNADesign\Elemental\Api\PublishElementHandler
+    - name: unpublish
+      classes: [DNADesign\Elemental\Models\BaseElement]
+      can: canUnpublish
+      handler: DNADesign\Elemental\Api\UnpublishElementHandler
+    - name: duplicate
+      classes: [DNADesign\Elemental\Models\BaseElement]
+      can: canEdit
+      handler: DNADesign\Elemental\Api\DuplicateElementHandler
+    - name: archive
+      classes: [DNADesign\Elemental\Models\BaseElement]
+      can: canDelete
+      handler: DNADesign\Elemental\Api\ArchiveElementHandler
+DNADesign\Elemental\Models\BaseElement:
+  extensions:
+    - DNADesign\Elemental\Extensions\ElementApiExtension

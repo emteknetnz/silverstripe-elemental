@@ -15,6 +15,7 @@ use SilverStripe\Forms\FormField;
 use SilverStripe\Forms\GridField\GridField;
 use SilverStripe\Forms\TabSet;
 use SilverStripe\ORM\DataObjectInterface;
+use SilverStripe\Security\Member;
 use Symbiote\GridFieldExtensions\GridFieldAddNewMultiClass;
 use SilverStripe\Forms\GridField\GridFieldDetailForm;
 use SilverStripe\Forms\GridField\GridFieldDetailForm_ItemRequest;
@@ -37,6 +38,10 @@ class ElementalAreaField extends GridField
     protected $inputType = null;
 
     protected $modelClassName = BaseElement::class;
+
+    protected $schemaDataType = FormField::SCHEMA_DATA_TYPE_STRUCTURAL;
+
+    protected $schemaComponent = 'ElementEditor';
 
     /**
      * @param string $name
@@ -186,6 +191,11 @@ class ElementalAreaField extends GridField
      */
     public function performReadonlyTransformation()
     {
+        // In a form served by the REST admin the field stays a layout entry, which the client shows read-only
+        if (str_starts_with($this->getForm()?->getName() ?? '', 'ApiForm_')) {
+            return $this;
+        }
+
         /** @var CompositeField $readOnlyField */
         $readOnlyField = $this->castedCopy(CompositeField::class);
         $blockReducer = $this->getReadOnlyBlockReducer();
@@ -209,6 +219,21 @@ class ElementalAreaField extends GridField
             ->setReadOnly(true)
             ->setName($this->getName())
             ->addExtraClass('elemental-area--read-only');
+    }
+
+    /**
+     * The data.layout reference of the REST admin: the area the block editor works on, or an empty array
+     * when there is no saved area or the user may not view it, so the schema leaves the field out.
+     *
+     * @return array{area?: int}
+     */
+    public function getApiLayoutEntry(?Member $member): array
+    {
+        $area = $this->getArea();
+        if (!$member || !$area || !$area->isInDB() || !$area->canView($member)) {
+            return [];
+        }
+        return ['area' => $area->ID];
     }
 
     public function setSubmittedValue($value, $data = null)

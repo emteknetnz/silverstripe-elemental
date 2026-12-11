@@ -1,0 +1,121 @@
+.element-editor {
+  margin-top: var(--ss-space-4);
+}
+
+.element-editor__element {
+  margin-bottom: var(--ss-space-2);
+  padding: var(--ss-space-3);
+  border: 1px solid var(--ss-color-border);
+  border-radius: var(--ss-radius);
+  background: var(--ss-color-surface);
+}
+
+.element-editor-header__toggle {
+  display: flex;
+  gap: var(--ss-space-2);
+  align-items: baseline;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.element-editor-header__type {
+  color: var(--ss-color-text-muted);
+  font-size: 0.8em;
+}
+
+.element-editor-header__title {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.element-editor-header__title--none {
+  font-style: italic;
+}
+
+.element-editor-summary__content {
+  margin: 0;
+}
+
+.element-editor-header {
+  display: flex;
+  gap: var(--ss-space-2);
+  align-items: center;
+}
+
+.element-editor-header__toggle {
+  flex: 1;
+}
+
+.element-editor-header__handle,
+.element-editor-actions__toggle {
+  padding: 0 var(--ss-space-2);
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.element-editor-header__handle {
+  cursor: grab;
+  touch-action: none;
+}
+
+.element-editor-header__status {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: var(--ss-color-text-muted);
+}
+
+.element-editor-header__status--modified {
+  background: var(--ss-color-warning, orange);
+}
+
+.element-editor-actions {
+  position: relative;
+}
+
+.element-editor-actions__menu {
+  position: absolute;
+  z-index: 10;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--ss-color-border);
+  border-radius: var(--ss-radius);
+  background: var(--ss-color-surface);
+}
+
+.element-editor-actions__item {
+  padding: var(--ss-space-2) var(--ss-space-3);
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.element-editor__element--dragging {
+  position: relative;
+  z-index: 5;
+  opacity: 0.8;
+}
+
+.element-editor__toolbar {
+  margin-bottom: var(--ss-space-2);
+}
+
+.element-editor__types {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ss-space-2);
+  margin-top: var(--ss-space-2);
+}
+
+.element-editor__confirm {
+  display: flex;
+  gap: var(--ss-space-2);
+  align-items: center;
+}

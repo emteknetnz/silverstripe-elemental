@@ -14,6 +14,7 @@ use SilverStripe\ORM\FieldType\DBField;
 use SilverStripe\ORM\FieldType\DBHTMLText;
 use SilverStripe\ORM\HasManyList;
 use SilverStripe\ORM\UnsavedRelationList;
+use SilverStripe\Security\Member;
 use SilverStripe\Versioned\Versioned;
 use SilverStripe\Model\ModelData;
 
@@ -297,5 +298,20 @@ class ElementalArea extends DataObject
         }
 
         return false;
+    }
+
+    /**
+     * The block classes an area may hold in the REST admin API: those of the owner page's getElementalTypes(),
+     * or null for any other relation.
+     *
+     * @return string[]|null
+     */
+    public function getApiRelationChildTypes(string $relation, Member $member): ?array
+    {
+        if ($relation !== 'Elements') {
+            return null;
+        }
+        $ownerPage = $this->getOwnerPage();
+        return $ownerPage ? array_keys($ownerPage->getElementalTypes()) : [];
     }
 }

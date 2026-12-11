@@ -1,0 +1,18 @@
+---
+Name: elemental-component-registry
+---
+SilverStripe\Admin\ComponentRegistry:
+  DNADesign\Elemental\Forms\ElementalAreaField:
+    component: 'dnadesign/silverstripe-elemental:client/dist/esm/ElementEditor.js'
+    slots:
+      toolbar:
+        elemental-add-block-button: 'dnadesign/silverstripe-elemental:client/dist/esm/AddBlockButton.js'
+  declared_slots:
+    DNADesign\Elemental\Forms\ElementalAreaField: [toolbar]
+---
+Name: elemental-user-interface
+---
+SilverStripe\Admin\UserInterface:
+  modules:
+    elemental:
+      css: 'dnadesign/silverstripe-elemental:client/dist/esm/ElementEditor.css'
